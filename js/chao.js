@@ -32,7 +32,7 @@ export function criaChao(cena, R, Q, alt, mapa, PT) { // R: retângulo; alt(x,z)
  float cv=smoothstep(.05,.70,co.a), ma=clamp(1.+(h0-q9.r*1.4+q9.g*1.6)*4.6,.30,1.40); co.rgb*=mix(.34,1.30,cv)*ma*(.62+.62*rB.g); co.rgb*=mix(1.,.55,gMo*(1.-S*.5)); co.rgb*=1.-.30*gLuz.z*(1.-gP); { float pg=smoothstep(.010,.040,q9.r)*(1.-gP), bo=smoothstep(.006,.026,q9.g)*(1.-pg)*(1.-gP); co.rgb=mix(co.rgb,vec3(.040,.030,.021)*(.55+.6*co.a),pg*.80); co.rgb*=1.+bo*.55; }
  // geada e queimado das magias
  vec4 el=vec4(0.); { vec2 e=abs(p-cPg.xy); float m=max(e.x,e.y); if(m<23.5) el=texture2D(tEl,p/${LE}.)*vec4(smoothstep(23.5,21.,m),1.,smoothstep(23.5,21.,m),1.); } float iG=uT-el.g, iQ=uT-el.a; gGe=el.r*(1.-smoothstep(9.,15.,iG)); emi9=vec3(0.); float ch=el.b*(1.-smoothstep(26.,60.,iQ))*(1.-gP);
- if(ch>.01){ co.rgb*=1.-.86*ch; float br=smoothstep(.45,.85,rA.g*.6+co.a*.6)*smoothstep(7.,.5,iQ+rA.r*3.)*ch; emi9+=vec3(.42,.055,.005)*br*br*(.7+.3*sin(uT*3.+p.x*9.+p.y*7.)); }
+ if(ch>.01){ co.rgb*=1.-.86*ch; float br=smoothstep(.45,.85,rA.g*.6+co.a*.6)*smoothstep(7.,.5,iQ+rA.r*3.)*ch; emi9+=vec3(.17,.020,.002)*br*br*(.7+.3*sin(uT*3.+p.x*9.+p.y*7.)); }
  co.rgb=mix(co.rgb,vec3(.020,.017,.012)*(1.-smoothstep(.02,.10,fu)*.55),gP*.88);
  if(gGe>.01){ float g=textureGrad(mC,vec3(p*.62,8.),dX*.62,dY*.62).r, g2=textureGrad(mC,vec3(p.yx*1.7,8.),dX.yx*1.7,dY.yx*1.7).r; float f=clamp(smoothstep(1.-gGe,1.05-gGe*.75,g*.75+g2*.35+gGe*.28),0.,1.); f=max(f,gGe*gGe*.30); co.rgb=mix(co.rgb,mix(vec3(.035,.065,.105),vec3(.20,.27,.36),max(g,g2*.7)*max(g,g2*.7)),f*.92); emi9+=vec3(.02,.06,.12)*g*gGe*smoothstep(2.5,0.,iG); gGe=f; }
  diffuseColor.rgb*=co.rgb;`)
