@@ -14,7 +14,7 @@ export const ce = (x, z) => Math.abs(x - caminho(z));
 export const mato = (x, z) => limite(x, z) > -5;
 export const planos = [];
 // morro à esquerda, com degraus de pedra; fundo sobe de leve; miolo ondulado para juntar água
-export function altura(x, z) { const li = limite(x, z), dentro = 1 - suave(-6, 3, li); let h = (fbm(x * .05 + 20, z * .05) - .5) * 3.2 * (1 - dentro * .74) + (ruido(x * .33, z * .33) - .5) * .20 + (ruido(x * 1.1, z * 1.1) - .5) * .05; const m = suave(-10, -28, x + (fbm(z * .06, x * .06 + 9) - .5) * 9); h += m * (5.6 + 3 * fbm(x * .07 + 2, z * .07)) ; h += suave(4, 34, li) * 2.4 * suave(30, 8, x) ; h -= Math.exp(-((x - caminho(z)) ** 2) / 5) * .10; return h; }
+export function altura(x, z) { if (mundo.altura) return mundo.altura(x, z); const li = limite(x, z), dentro = 1 - suave(-6, 3, li); let h = (fbm(x * .05 + 20, z * .05) - .5) * 3.2 * (1 - dentro * .74) + (ruido(x * .33, z * .33) - .5) * .20 + (ruido(x * 1.1, z * 1.1) - .5) * .05; const m = suave(-10, -28, x + (fbm(z * .06, x * .06 + 9) - .5) * 9); h += m * (5.6 + 3 * fbm(x * .07 + 2, z * .07)) ; h += suave(4, 34, li) * 2.4 * suave(30, 8, x) ; h -= Math.exp(-((x - caminho(z)) ** 2) / 5) * .10; return h; }
 export function livre(x, z, m = 0) { for (const p of planos) if (Math.hypot(x - p.x, z - p.z) < p.r + m) return false; return true; }
 export const espelho = { uNv: { value: 0 }, tE: { value: null }, tN: { value: null }, tP: { value: null }, vp: { value: new T.Matrix4() }, tRf: { value: null }, vpR: { value: new T.Matrix4() }, hR: { value: 0 }, kR: { value: 0 }, tPg: { value: null }, cPg: { value: new T.Vector3(0, 0, 0) } };
 // barro com volume: um pedaço de malha bem fina acompanha a personagem; torrões, sulcos e pegadas são geometria de verdade

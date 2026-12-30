@@ -25,3 +25,19 @@ Sons do Freesound, licença CC0, páginas conferidas em 29/12/2026:
 - Monster Roar.wav by JalynCatbtg | https://freesound.org/people/JalynCatbtg/sounds/618192/
 - Dark Scape Forest rain by szegvari | https://freesound.org/people/szegvari/sounds/580072/
 Passos na lama, golpes, vozes de dor e fogo: os sons já conferidos no Zecker (Freesound e Kenney, CC0).
+
+CIDADE (30/12/2026)
+Casas, muralha, pontes, porto, igreja, praça, roupas e armaduras do povo: modelados por código para este jogo. Texturas de pedra, reboco, telhado e calçamento: geradas a partir de fotos CC0 do Poly Haven e do ambientCG.
+Rostos do povo: Microsoft Rocketbox (MIT). Feridas, quedas, caminhada e corrida: do Zecker.
+Sons do Freesound, licença CC0, páginas conferidas em 30/12/2026:
+- crowd int murmur, kyles, https://freesound.org/s/455732/
+- Water Stream (Looped), tymorafarr, https://freesound.org/s/249666/
+- Female Scream, CalGre, https://freesound.org/s/467126/
+- Woman Screaming, DanJFilms, https://freesound.org/s/845164/
+- Male Screams [1], marc3122, https://freesound.org/s/556976/
+- Sword_Clash (7), JohnBuhr, https://freesound.org/s/326868/
+- Swords Clash #2, Christopherderp, https://freesound.org/s/364530/
+- Sword clash 1, spycrah, https://freesound.org/s/471095/
+- unsheath_sword, Qat, https://freesound.org/s/107589/
+- Church Bell, mrspivey, https://freesound.org/s/805156/
+- Hammer hitting an anvil, draftcraft, https://freesound.org/s/434339/
