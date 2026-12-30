@@ -41,3 +41,25 @@ Sons do Freesound, licença CC0, páginas conferidas em 30/12/2026:
 - unsheath_sword, Qat, https://freesound.org/s/107589/
 - Church Bell, mrspivey, https://freesound.org/s/805156/
 - Hammer hitting an anvil, draftcraft, https://freesound.org/s/434339/
+
+BOSQUE DOS MAGOS (30/12/2026)
+Floresta, arena, ruínas, magos, roupas, cajados e magias: modelados por código para este jogo.
+Fotos de casca, folhas, musgo, lama, calçamento e pedra: Poly Haven e ambientCG (CC0). Plantas e pedras escaneadas (nettle_plant, weed_plant_02, rock_moss_set_01, rock_moss_set_02, fern_02, troncos e tocos): Poly Haven (CC0).
+Rostos: do Kemet e Microsoft Rocketbox (MIT).
+Técnicas de magia estudadas nas skills de Meng To (github.com/MengTo/Skills, MIT): build-elemental-spells, fire-smoke, ice-frost, lightning-energy e water-crystal. Os efeitos do jogo foram escritos do zero, em versão leve para celular.
+Sons do Freesound, licença CC0, páginas conferidas em 30/12/2026:
+- ice_cracking_01.flac, wwstudioswastaken, https://freesound.org/s/624163/
+- ICEBrk_Break04_InMotionAudio_FREESampleSunday, InMotionAudio, https://freesound.org/s/719973/
+- Hard Glass Impact, deleted_user_3656686, https://freesound.org/s/418194/
+- Tesla Tower Zap, el_boss, https://freesound.org/s/853286/
+- Lightning Gun Shot, Qvantor, https://freesound.org/s/881279/
+- ELECArc_Sparking Electricity Bed, harrisonlace, https://freesound.org/s/871766/
+- Big Water Splash, qubodup, https://freesound.org/s/442773/
+- Watersplash, Sheyvan, https://freesound.org/s/469608/
+- fire_explosion.wav, ReadeOnly, https://freesound.org/s/186932/
+- Fireball, NearTheAtmoshphere, https://freesound.org/s/683179/
+- Magic - Blast or Whoosh, Vrymaa, https://freesound.org/s/802725/
+- OWI_Crystal class ping.wav, matthewHoldenSound, https://freesound.org/s/542561/
+- Magic Shield.wav, spookymodem, https://freesound.org/s/249818/
+- Dark Magic Loop, qubodup, https://freesound.org/s/442825/
+- blizzard looped.aif, m0ments, https://freesound.org/s/679941/

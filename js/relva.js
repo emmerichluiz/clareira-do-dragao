@@ -3,6 +3,7 @@
 import * as T from 'three';
 import { vento, matFolha, perfil, lerp, clamp } from './base.js';
 import { clareira, queimados } from './bando.js';
+export const relvaX = { on: false, un: {} };
 const N = 128, CEL = .5, L = 6; // mapa de 64 m, canteiro de 6 m
 let sm = 7; const al = () => (sm = (sm * 16807) % 2147483647) / 2147483647, en = (a, b) => a + (b - a) * al();
 // tufo: lâminas com dobra; cada uma tem raiz escura e ponta clara
@@ -12,10 +13,10 @@ export function folhuda(n, comp, larg, sobe = .5) { const p = [], no = [], c = [
 function geo(p, n, c, ix) { const g = new T.BufferGeometry(); g.setAttribute('position', new T.Float32BufferAttribute(p, 3)); g.setAttribute('normal', new T.Float32BufferAttribute(n, 3)); g.setAttribute('color', new T.Float32BufferAttribute(c, 3)); g.setIndex(ix); return g; }
 const U = { tCp: { value: null }, cpR: { value: 20 }, cl1: { value: new T.Vector3(0, 0, 0) }, cl2: { value: new T.Vector3(0, 0, 0) }, qm9: { value: queimados } };
 export const matVerde = (amp, luz, amb) => vento(matFolha({ vertexColors: true, side: T.DoubleSide, roughness: .85, color: '#8d9774' }, amb), amp, 0, luz);
-function material(folha) { const m = matVerde(folha ? .05 : .13, .85, .72), v = m.onBeforeCompile, ch = m.customProgramCacheKey; m.onBeforeCompile = s => { v(s); Object.assign(s.uniforms, U); s.vertexShader = s.vertexShader.replace('uniform float uT;', 'uniform float uT; uniform highp sampler2D tCp; uniform float cpR; uniform vec3 cl1,cl2,qm9[10];').replace('#include <project_vertex>', `{ vec4 q=texture2D(tCp,(wo.xz/${CEL.toFixed(2)}+.5)/${N}.); float dc=distance(wo.xz,cameraPosition.xz), e9=q.${folha ? 'b' : 'g'}*smoothstep(cpR,cpR*.78,dc)*smoothstep(.45,1.15,distance(wo.xyz+vec3(0.,q.r+.2,0.),cameraPosition));
+function material(folha) { const m = matVerde(folha ? .05 : .13, .85, .72), v = m.onBeforeCompile, ch = m.customProgramCacheKey; m.onBeforeCompile = s => { v(s); Object.assign(s.uniforms, U, relvaX.un); s.vertexShader = s.vertexShader.replace('uniform float uT;', (relvaX.on ? 'uniform sampler2D tPg,tEl; uniform vec3 cPg; ' : '') + 'uniform float uT; uniform highp sampler2D tCp; uniform float cpR; uniform vec3 cl1,cl2,qm9[10];').replace('#include <project_vertex>', `{ vec4 q=texture2D(tCp,(wo.xz/${CEL.toFixed(2)}+.5)/${N}.); float dc=distance(wo.xz,cameraPosition.xz), e9=q.${folha ? 'b' : 'g'}*smoothstep(cpR,cpR*.78,dc)*smoothstep(.45,1.15,distance(wo.xyz+vec3(0.,q.r+.2,0.),cameraPosition));
       if(cl1.z>0.) e9*=smoothstep(cl1.z*.8,cl1.z*1.1,distance(wo.xz,cl1.xy)); if(cl2.z>0.) e9*=smoothstep(cl2.z*.8,cl2.z*1.1,distance(wo.xz,cl2.xy)); for(int i=0;i<10;i++) if(qm9[i].z>0.) e9*=smoothstep(qm9[i].z*.8,qm9[i].z*1.1,distance(wo.xz,qm9[i].xy)); e9*=step(.12,e9);
-      transformed*=e9; transformed.y+=(q.r-.03)/length(instanceMatrix[1].xyz); }
-      #include <project_vertex>`); }; m.customProgramCacheKey = () => ch() + 'relva' + (folha ? 1 : 0); return m; }
+      transformed*=e9; ${relvaX.on ? `{ vec2 d9=abs(wo.xz-cPg.xy); float m9=max(d9.x,d9.y); if(m9<23.){ vec4 el=texture2D(tEl,wo.xz/48.); float g=el.r*(1.-smoothstep(9.,15.,uT-el.g)), k=el.b*(1.-smoothstep(40.,70.,uT-el.a)); vColor.rgb=mix(vColor.rgb,vec3(.62,.82,1.05)*(.55+position.y*.7),g*.85); vColor.rgb*=1.-.93*k; transformed.y*=1.-.62*k; } if(m9<15.3){ float pr=texture2D(tPg,wo.xz/32.).r; float a9=clamp(pr*17.,0.,.9); transformed.y*=1.-a9; transformed.xz*=1.+a9*.9; } }` : ''} transformed.y+=(q.r-.03)/length(instanceMatrix[1].xyz); }
+      #include <project_vertex>`); }; m.customProgramCacheKey = () => ch() + 'relva' + (folha ? 1 : 0) + relvaX.on; return m; }
 // alt(x, z) = altura do chão; dens(x, z) = [tamanho da grama 0..1.5, tamanho das folhas 0..1.5]
 export function criaRelva(cena, cfg, alt, dens) {
   const R = cfg.r, G = new T.Group(), dt = new Uint16Array(N * N * 4), H = T.DataUtils.toHalfFloat, tx = new T.DataTexture(dt, N, N, T.RGBAFormat, T.HalfFloatType); tx.wrapS = tx.wrapT = T.RepeatWrapping; tx.magFilter = tx.minFilter = T.LinearFilter; U.tCp.value = tx; U.cpR.value = R; G.name = 'relva'; cena.add(G); sm = 4242;
