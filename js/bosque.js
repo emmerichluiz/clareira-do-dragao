@@ -90,7 +90,7 @@ function onda9(ja) { nOnda++; const M = G.L.filter(z => z.fora || z.est === 'mor
 function ondas(dt) { if (E.morto) return; const v = G.L.filter(z => z.est !== 'morto' && !z.fora).length; if (v === 0) { if ((tOnda -= dt) < 0) onda9(); } else tOnda = 9; for (const z of G.L) if (z.fora) { z.x = 300; z.z = 300; z.est = 'guarda'; z.posto = { x: 300, z: 300, a: 0 }; } }
 // ---------- quadro ----------
 const mR = new T.Matrix4(), sm = V(), base9 = new T.Matrix4(); let nq = 0, ms = 16, tAj = 0;
-const CT = { sol: 1.0, amb: [1.22, 1.17, 1.12], ct: 1.0, cl: .42, exp: 1.52, dens: .0098, neb: [1.12, 1.05, .98] };
+const CT = { sol: .72, amb: [1.95, 1.88, 1.80], ct: .50, cl: .40, exp: 1.92, dens: .0098, neb: [1.12, 1.05, .98] };
 function ambiente(dt) { C.corpo = E.y + 1.75; C.px = E.x; C.pz = E.z; C.passo(dt, 0, E.x, E.z, true); cena.fog.density = CT.dens; { const f = cena.fog.color; f.r *= CT.neb[0] * .62; f.g *= CT.neb[1] * .62; f.b *= CT.neb[2] * .62; const u = C.ceu.material.uniforms; u.neb.value.set(f.r * 1.5, f.g * 1.5, f.b * 1.5); u.topo.value.multiplyScalar(.50); u.hor.value.multiplyScalar(.62); } const n = glob.nev; n.x = .030; n.w = .30; n.z = uTempo.value; n.y = am(n.y, altura(cam.position.x, cam.position.z) - .1, 2, dt); sol.color.setRGB(1, .88, .70); sol.intensity *= CT.sol; glob.amb.x *= CT.amb[0]; glob.amb.y *= CT.amb[1]; glob.amb.z *= CT.amb[2]; }
 function simula(dt) { if (E.para > 0) { E.para -= dt; E.ritmo = .06; } else E.ritmo = 1; uTempo.value += dt; passaHeroi(dt); G.passo(dt * (E.para > 0 ? .2 : 1)); H.pano(dt, .5); ondas(dt); camera(dt); ambiente(dt); Pd.passo(dt * (E.para > 0 ? .25 : 1)); luzes(dt); F.passo(dt); pesos(dt); L9 += dt; }
 let L9 = 0;
