@@ -27,6 +27,10 @@ def pesos(X,pt):
         q=np.array([t,*a,*c,r1,r2,g],float); Y=(X-V(0,4,4.5))/HS+V(0,4,4.5) if g in(1,2) else X; d=dprim(q,Y)*(HS if g in(1,2) else 1); W[:,IO[o]]=np.minimum(W[:,IO[o]],d)
     asa=np.array([o.startswith('a_') or o[0]=='f' for o in OS]); W[np.ix_(pt==0,asa)]=9; k=np.array([(not a) and o!='peito' for a,o in zip(asa,OS)]); W[np.ix_(pt==1,k)]=9; W[pt==1,IO['peito']]=np.maximum(W[pt==1,IO['peito']],0)+.12
     s=np.full(len(OS),.10); s[IO['mand']]=s[IO['cabeca']]=.05
+    for o in OS:
+        if o in('quadril','col1','col2','peito'): s[IO[o]]=.26
+        elif o.startswith('pes'): s[IO[o]]=.17
+        elif o.startswith('rabo'): s[IO[o]]=.15
     m=W.min(1,keepdims=True); w=np.exp(-(W-m)/s); i=np.argsort(-w,1)[:,:4]; w=np.take_along_axis(w,i,1); w[w<.03]=0; return i,w/w.sum(1,keepdims=True)
 # ---------- ruido ----------
 @nb.njit(fastmath=True)
