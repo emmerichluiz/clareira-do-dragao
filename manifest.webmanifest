@@ -1,0 +1,1 @@
+{"name": "A clareira do dragão", "short_name": "Dragão", "id": "./", "start_url": "./", "scope": "./", "display": "fullscreen", "orientation": "landscape", "background_color": "#0b0d0f", "theme_color": "#0b0d0f", "icons": [{"src": "icone180.png", "sizes": "180x180", "type": "image/png"}, {"src": "icone512.png", "sizes": "512x512", "type": "image/png"}]}

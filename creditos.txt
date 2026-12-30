@@ -1,0 +1,27 @@
+A CLAREIRA DO DRAGÃO — créditos (ambiente de teste)
+
+Dragão, armadura, cabelo, barba, capa, espada, arco, muralha e tochas: modelados por código para este jogo.
+Corpo e rosto do guerreiro: Microsoft Rocketbox (MIT, ver rocketbox-license.txt). Animações do corpo: Quaternius, Universal Animation Library (CC0), Rocketbox (MIT) e golpes próprios, os mesmos do Kemet.
+Texturas, pedras, samambaias e troncos: Poly Haven e ambientCG (CC0), pela coletânea npmiaman/game-forge.
+Motor 3D: three.js (MIT). Terreno, chuva, poças, relva e imagem: base do Zecker.
+
+Sons do Freesound, licença CC0, páginas conferidas em 29/12/2026:
+- cloverfield roar.wav by icyjim| https://freesound.org/people/icyjim/sounds/476083/
+- dragonroar.wav by juryduty| https://freesound.org/people/juryduty/sounds/185069/
+- Dragon: Several roars, growls and snarls by Breviceps| https://freesound.org/people/Breviceps/sounds/479380/
+- Dragon growl.wav by Antimsounds| https://freesound.org/people/Antimsounds/sounds/556048/
+- Scary Monster Roar #2 by NicknameLarry| https://freesound.org/people/NicknameLarry/sounds/489901/
+- Dragon Breathing Fire (Stereo) by marlarhouse| https://freesound.org/people/marlarhouse/sounds/770004/
+- dragon breathe ire by soundmast123| https://freesound.org/people/soundmast123/sounds/532156/
+- Giant Wings Flapping.mp3 by shatterstars| https://freesound.org/people/shatterstars/sounds/572216/
+- GiantStompFootsteps.mp3 by RobHorror240| https://freesound.org/people/RobHorror240/sounds/622737/
+- Giant step by DasWaff| https://freesound.org/people/DasWaff/sounds/721601/
+- 42 Disparar Flecha.wav by checholio| https://freesound.org/people/checholio/sounds/443832/
+- Arrow Whoosh 2 .R.wav by saturdaysoundguy| https://freesound.org/people/saturdaysoundguy/sounds/391444/
+- Arrow Impact by omerbhatti34| https://freesound.org/people/omerbhatti34/sounds/521552/
+- Sword hits the body.wav by vdovitsky| https://freesound.org/people/vdovitsky/sounds/411122/
+- thunder.rumble.ogg by xUMR| https://freesound.org/people/xUMR/sounds/486557/
+- Dragon Roar by frasbr | https://freesound.org/people/frasbr/sounds/145729/
+- Monster Roar.wav by JalynCatbtg | https://freesound.org/people/JalynCatbtg/sounds/618192/
+- Dark Scape Forest rain by szegvari | https://freesound.org/people/szegvari/sounds/580072/
+Passos na lama, golpes, vozes de dor e fogo: os sons já conferidos no Zecker (Freesound e Kenney, CC0).
